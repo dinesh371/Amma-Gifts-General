@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Amma Gifts & Generals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f7f3ee;
+    --white:#ffffff;
+    --text:#1f1f1f;
+    --muted:#666;
+    --brand:#6b3f23;
+    --brand-2:#9f6b42;
+    --accent:#d9b38c;
+    --green:#1ea856;
+    --shadow:0 18px 50px rgba(34,24,16,.10);
+    --radius:22px;
+    --line:#ece4dc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--text);
+    background:
+      radial-gradient(circle at top right, rgba(217,179,140,.25), transparent 30%),
+      linear-gradient(180deg,#fbf8f4 0%, #f4efe8 100%);
+    overflow-x:hidden;
+  }
+  img{max-width:100%;display:block}
+  a{text-decoration:none;color:inherit}
+  .container{width:min(1200px,calc(100% - 32px));margin:auto}
+  html[data-lang="en"] .lang-te{display:none!important}
+  html[data-lang="te"] .lang-en{display:none!important}
+
+  header{
+    position:sticky;top:0;z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(255,255,255,.88);
+    border-bottom:1px solid rgba(107,63,35,.08);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 0;gap:14px;
+  }
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-mark{
+    width:54px;height:54px;border-radius:18px;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;display:grid;place-items:center;
+    font-size:1.5rem;font-weight:800;
+    box-shadow:var(--shadow);
+    flex:0 0 auto;
+  }
+  .brand h1{
+    font-family:'Playfair Display',serif;
+    font-size:1.35rem;line-height:1;
+    color:var(--brand);
+  }
+  .brand p{
+    font-size:.78rem;color:var(--muted);margin-top:4px;letter-spacing:.04em;
+  }
+  .nav-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .btn{
+    border:none;cursor:pointer;
+    padding:12px 18px;border-radius:999px;
+    font-weight:700;font-size:.92rem;
+    display:inline-flex;align-items:center;gap:8px;
+    transition:.2s ease;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-call{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;
+    box-shadow:0 10px 26px rgba(107,63,35,.24);
+  }
+  .btn-wa{
+    background:#25d366;color:#fff;
+    box-shadow:0 10px 26px rgba(37,211,102,.22);
+  }
+  .btn-mail,.btn-light{
+    background:#fff;color:var(--brand);border:1px solid var(--line);
+  }
+
+  .lang-toggle{display:flex;gap:8px;flex-wrap:wrap}
+  .toggle-btn{
+    border:1px solid var(--line);
+    background:#fff;
+    color:var(--brand);
+    padding:10px 14px;
+    border-radius:999px;
+    font-weight:800;
+    cursor:pointer;
+  }
+  .toggle-btn.active{
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;
+    box-shadow:0 10px 24px rgba(107,63,35,.2);
+  }
+
+  .hero{padding:66px 0 34px}
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:28px;
+    align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(107,63,35,.08);
+    color:var(--brand);
+    padding:10px 16px;border-radius:999px;
+    font-weight:700;font-size:.84rem;margin-bottom:18px;
+  }
+  .hero h2{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(2.2rem,5vw,4rem);
+    line-height:1.05;
+    color:#2f2015;
+    margin-bottom:16px;
+  }
+  .hero p{
+    font-size:1rem;line-height:1.8;color:#564b43;
+    max-width:650px;margin-bottom:22px;
+  }
+  .hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+  .hero-card{
+    background:rgba(255,255,255,.75);
+    border:1px solid rgba(255,255,255,.7);
+    box-shadow:var(--shadow);
+    border-radius:32px;
+    padding:16px;
+  }
+  .hero-slider{
+    position:relative;
+    height:460px;
+    border-radius:24px;
+    overflow:hidden;
+    background:#f2ebe4;
+  }
+  .hero-slide{
+    position:absolute;inset:0;opacity:0;
+    animation:heroFade 24s infinite;
+  }
+  .hero-slide img{
+    width:100%;height:100%;object-fit:cover;
+  }
+  .hero-slide:nth-child(1){animation-delay:0s}
+  .hero-slide:nth-child(2){animation-delay:6s}
+  .hero-slide:nth-child(3){animation-delay:12s}
+  .hero-slide:nth-child(4){animation-delay:18s}
+  .hero-caption{
+    position:absolute;left:18px;right:18px;bottom:18px;
+    background:rgba(32,21,13,.68);
+    color:#fff;padding:14px 16px;border-radius:18px;
+    backdrop-filter:blur(8px);
+  }
+  .hero-caption strong{display:block;font-size:1rem;margin-bottom:4px}
+  @keyframes heroFade{
+    0%{opacity:0}
+    6%{opacity:1}
+    19%{opacity:1}
+    25%{opacity:0}
+    100%{opacity:0}
+  }
+
+  section{padding:34px 0}
+  .section-head{text-align:center;margin-bottom:22px}
+  .section-head small{
+    color:var(--brand-2);font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .section-head h3{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.7rem,3.3vw,2.7rem);
+    margin-top:8px;color:#2f2015;
+  }
+  .section-head p{
+    max-width:780px;margin:10px auto 0;color:#6a5e56;line-height:1.7;
+  }
+
+  .catalog-grid{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:22px;
+  }
+  .catalog-card{
+    background:rgba(255,255,255,.96);
+    border:1px solid rgba(107,63,35,.08);
+    border-radius:24px;
+    overflow:hidden;
+    box-shadow:0 12px 30px rgba(34,24,16,.06);
+    transition:.25s ease;
+  }
+  .catalog-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 42px rgba(34,24,16,.12);
+  }
+  .catalog-media{
+    padding:12px;
+    background:#f6efe8;
+  }
+  .catalog-scroll{
+    display:grid;
+    grid-auto-flow:column;
+    grid-auto-columns:minmax(180px,1fr);
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    padding-bottom:6px;
+  }
+  .catalog-scroll::-webkit-scrollbar{height:8px}
+  .catalog-scroll::-webkit-scrollbar-thumb{background:#d2c0b2;border-radius:999px}
+  .catalog-item{
+    scroll-snap-align:start;
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    border:1px solid rgba(107,63,35,.08);
+  }
+  .catalog-item img{
+    width:100%;
+    height:190px;
+    object-fit:cover;
+    display:block;
+    transition:transform .45s ease, opacity .45s ease;
+    animation:softFade 5.5s ease-in-out infinite;
+  }
+  .catalog-item:hover img{transform:scale(1.06)}
+  .catalog-cap{
+    padding:10px 12px;
+    font-size:.84rem;color:#5f544c;
+    text-align:center;font-weight:600;background:#fff;
+    line-height:1.4;
+  }
+  @keyframes softFade{
+    0%{opacity:.82}
+    50%{opacity:1}
+    100%{opacity:.86}
+  }
+
+  .catalog-body{padding:18px}
+  .catalog-label{
+    display:inline-block;
+    background:#f6eee7;color:var(--brand);
+    padding:6px 10px;border-radius:999px;
+    font-size:.76rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .title-row{
+    display:flex;align-items:center;gap:10px;margin-bottom:8px;
+  }
+  .icon-badge{
+    width:42px;height:42px;border-radius:14px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;font-size:1.15rem;flex:0 0 auto;
+    box-shadow:0 10px 22px rgba(107,63,35,.18);
+  }
+  .catalog-body h4{font-size:1.06rem;color:#2b221d}
+  .catalog-body p{font-size:.94rem;line-height:1.7;color:#6a5e56;margin-bottom:14px}
+  .catalog-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+  .contact{padding:52px 0 70px}
+  .contact-box{
+    background:linear-gradient(135deg,#2f2015 0%, #6b3f23 100%);
+    color:#fff;border-radius:34px;padding:34px;
+    box-shadow:0 24px 60px rgba(47,32,21,.28);
+  }
+  .contact-box h3{
+    font-family:'Playfair Display',serif;
+    font-size:clamp(1.9rem,4vw,3rem);
+    margin-bottom:12px;
+  }
+  .contact-box p{color:rgba(255,255,255,.82);line-height:1.75}
+  .contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0 28px}
+  .contact-cards{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;
+  }
+  .info{
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:22px;padding:18px;
+  }
+  .info strong{
+    display:block;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em;color:#f3d8bc;margin-bottom:8px;
+  }
+  .info span,.info a{color:#fff;font-size:1rem;line-height:1.6;word-break:break-word}
+
+  footer{padding:26px 0 36px;text-align:center;color:#6d625a;font-size:.92rem}
+
+  /* Admin Panel */
+  .admin-fab{
+    position:fixed;right:18px;bottom:18px;z-index:70;
+    width:60px;height:60px;border-radius:50%;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--brand-2));
+    color:#fff;font-size:1.5rem;border:none;cursor:pointer;
+    box-shadow:0 16px 35px rgba(107,63,35,.32);
+  }
+  .admin-panel{
+    position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);
+    background:#fff;z-index:80;
+    box-shadow:-20px 0 40px rgba(0,0,0,.16);
+    transform:translateX(100%);
+    transition:transform .3s ease;
+    display:flex;flex-direction:column;
+  }
+  .admin-panel.open{transform:translateX(0)}
+  .admin-head{
+    padding:18px 18px 14px;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+  }
+  .admin-head h4{font-size:1.1rem;color:#2b221d}
+  .admin-body{padding:18px;overflow:auto;display:grid;gap:16px}
+  .admin-card{
+    border:1px solid var(--line);border-radius:18px;padding:14px;background:#faf7f3;
+  }
+  .admin-card h5{font-size:.95rem;margin-bottom:10px;color:#3a2a1d}
+  .admin-card label{
+    display:block;font-size:.82rem;font-weight:700;color:#6b5b4e;margin-bottom:6px;margin-top:10px;
+  }
+  .admin-card input,.admin-card textarea{
+    width:100%;padding:11px 12px;border:1px solid #ddd3ca;border-radius:12px;
+    font:inherit;background:#fff;
+  }
+  .admin-card textarea{min-height:86px;resize:vertical}
+  .admin-actions{display:flex;gap:10px;flex-wrap:wrap}
+  .muted-note{font-size:.82rem;color:#7a6d64;line-height:1.55}
+  .overlay{
+    position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:79;
+    opacity:0;pointer-events:none;transition:.25s ease;
+  }
+  .overlay.show{opacity:1;pointer-events:auto}
+
+  @media (max-width:1080px){
+    .hero-grid{grid-template-columns:1fr}
+    .catalog-grid{grid-template-columns:1fr}
+    .contact-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:680px){
+    .nav{align-items:flex-start;flex-direction:column}
+    .hero{padding-top:34px}
+    .hero-slider{height:320px}
+    .contact-box{padding:24px}
+    .btn{width:100%;justify-content:center}
+    .hero-cta,.contact-actions,.nav-actions{flex-direction:column;width:100%}
+    .contact-cards{grid-template-columns:1fr}
+    .catalog-item img{height:170px}
+  }
+
+  .slideshow{
+    position:relative;
+    border-radius:16px;
+    overflow:hidden;
+    background:#fff;
+    border:1px solid rgba(107,63,35,.08);
+  }
+  .slide-track{
+    position:relative;
+    height:230px;
+  }
+  .slide-panel{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transition:opacity .6s ease;
+    pointer-events:none;
+  }
+  .slide-panel.active{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .slide-panel img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+  }
+  .slide-panel .catalog-cap{
+    position:absolute;
+    left:10px;
+    right:10px;
+    bottom:10px;
+    background:rgba(28,19,12,.62);
+    color:#fff;
+    backdrop-filter:blur(6px);
+    border-radius:12px;
+    padding:8px 10px;
+    z-index:2;
+  }
+  .slide-next,.slide-prev{
+    position:absolute;
+    top:50%;
+    transform:translateY(-50%);
+    width:36px;height:36px;
+    border:none;border-radius:50%;
+    background:rgba(255,255,255,.88);
+    color:#5a3922;
+    font-size:1.1rem;
+    font-weight:800;
+    cursor:pointer;
+    z-index:3;
+    box-shadow:0 8px 18px rgba(0,0,0,.15);
+  }
+  .slide-prev{left:10px}
+  .slide-next{right:10px}
+  .slide-dots{
+    position:absolute;
+    left:0;right:0;bottom:52px;
+    display:flex;
+    justify-content:center;
+    gap:7px;
+    z-index:3;
+  }
+  .slide-dots span{
+    width:8px;height:8px;border-radius:50%;
+    background:rgba(255,255,255,.55);
+    border:1px solid rgba(255,255,255,.6);
+  }
+  .slide-dots span.active{
+    background:#fff;
+  }
+  .address-card{
+    margin-top:18px;
+    background:rgba(255,255,255,.9);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:14px 16px;
+  }
+  .address-card strong{
+    display:block;
+    color:var(--brand);
+    margin-bottom:6px;
+    font-size:.9rem;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+  }
+  .address-card a{
+    color:#3a2a1d;
+    line-height:1.6;
+    word-break:break-word;
+  }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="brand">
+      <div class="brand-mark">AG</div>
+      <div>
+        <h1><span class="lang-en">Amma Gifts & Generals</span><span class="lang-te">అమ్మ గిఫ్ట్స్ & జనరల్స్</span></h1>
+        <p>
+          <span class="lang-en">General Store • Gifts • Travel • Insurance • Appliances</span>
+          <span class="lang-te">జనరల్ స్టోర్ • గిఫ్ట్స్ • ట్రావెల్ • ఇన్సూరెన్స్ • అప్లయెన్సెస్</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <div class="lang-toggle">
+        <button class="toggle-btn active" id="btnEn" onclick="setLanguage('en')">English</button>
+        <button class="toggle-btn" id="btnTe" onclick="setLanguage('te')">తెలుగు</button>
+      </div>
+      <a class="btn btn-wa" href="https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20details." target="_blank">
+        💬 <span class="lang-en">WhatsApp</span><span class="lang-te">వాట్సాప్</span>
+      </a>
+      <a class="btn btn-call" href="tel:+919441116219">
+        📞 +91-9441116219
+      </a>
+      <a class="btn btn-mail" href="mailto:dinesh.tankala@outlook.com">
+        ✉️ <span class="lang-en">Email</span><span class="lang-te">ఇమెయిల్</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">
+        <span class="lang-en">Full Business Website</span>
+        <span class="lang-te">పూర్తి బిజినెస్ వెబ్‌సైట్</span>
+      </div>
+      <h2>
+        <span class="lang-en">Products, bookings, services, and appliances in one premium website.</span>
+        <span class="lang-te">ఉత్పత్తులు, బుకింగ్స్, సేవలు మరియు అప్లయెన్సెస్ అన్నీ ఒకే ప్రీమియం వెబ్‌సైట్‌లో.</span>
+      </h2>
+      <p>
+        <span class="lang-en">This version is built like a full business website with a clean layout, realistic visuals, catalog sections, and an admin-editable setup so you can update text without changing code.</span>
+        <span class="lang-te">ఈ వెర్షన్‌ను పూర్తి బిజినెస్ వెబ్‌సైట్‌లా రూపొందించాం. క్లియర్ లేఅవుట్, రియలిస్టిక్ విజువల్స్, కాటలాగ్ సెక్షన్స్ మరియు కోడ్ మార్చకుండా టెక్స్ట్ అప్‌డేట్ చేయగల అడ్మిన్ సెటప్ ఇందులో ఉన్నాయి.</span>
+      </p>
+      <div class="hero-cta">
+        <a class="btn btn-call" href="#categories">
+          <span class="lang-en">Explore Website</span>
+          <span class="lang-te">వెబ్‌సైట్ చూడండి</span>
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20all%20products%20and%20services." target="_blank">
+          <span class="lang-en">Get Details on WhatsApp</span>
+          <span class="lang-te">వాట్సాప్‌లో వివరాలు పొందండి</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="hero-slider">
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1400&q=80" alt="General store">
+          <div class="hero-caption">
+            <strong><span class="lang-en">General Store Items</span><span class="lang-te">జనరల్ స్టోర్ ఐటమ్స్</span></strong>
+            <span class="lang-en">Daily use products, bottles, home items, kitchen products, and decor.</span>
+            <span class="lang-te">రోజువారీ ఉపయోగ వస్తువులు, బాటిల్స్, హోమ్ ఐటమ్స్, కిచెన్ ప్రొడక్ట్స్ మరియు డెకర్.</span>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1400&q=80" alt="Insurance and support">
+          <div class="hero-caption">
+            <strong><span class="lang-en">RTO, Insurance & Transport</span><span class="lang-te">RTO, ఇన్సూరెన్స్ & ట్రాన్స్‌పోర్ట్</span></strong>
+            <span class="lang-en">Support for insurance, RTO work, and transport coordination.</span>
+            <span class="lang-te">ఇన్సూరెన్స్, RTO వర్క్ మరియు ట్రాన్స్‌పోర్ట్ సమన్వయం కోసం సపోర్ట్.</span>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1400&q=80" alt="Travel and hotel booking">
+          <div class="hero-caption">
+            <strong><span class="lang-en">Travel & Booking Services</span><span class="lang-te">ట్రావెల్ & బుకింగ్ సేవలు</span></strong>
+            <span class="lang-en">Hotel booking, travel booking, domestic and international flights.</span>
+            <span class="lang-te">హోటల్ బుకింగ్, ట్రావెల్ బుకింగ్, డొమెస్టిక్ మరియు ఇంటర్నేషనల్ ఫ్లైట్స్.</span>
+          </div>
+        </div>
+        <div class="hero-slide">
+          <img src="https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1400&q=80" alt="Appliances">
+          <div class="hero-caption">
+            <strong><span class="lang-en">Appliances & Gifts</span><span class="lang-te">అప్లయెన్సెస్ & గిఫ్ట్స్</span></strong>
+            <span class="lang-en">Fans, coolers, grinders, cookers, gifts, and general items.</span>
+            <span class="lang-te">ఫ్యాన్స్, కూలర్స్, గ్రైండర్స్, కుకర్స్, గిఫ్ట్స్ మరియు జనరల్ ఐటమ్స్.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="categories">
+  <div class="container">
+    <div class="section-head">
+      <small><span class="lang-en">Business Catalog</span><span class="lang-te">బిజినెస్ కాటలాగ్</span></small>
+      <h3><span class="lang-en">Sections built in the same premium style</span><span class="lang-te">అదే ప్రీమియం స్టైల్‌లో నిర్మించిన సెక్షన్స్</span></h3>
+      <p>
+        <span class="lang-en">No price tags, no offer badges. Just a clean and realistic business website layout with editable catalog content.</span>
+        <span class="lang-te">ప్రైస్ ట్యాగ్స్ లేకుండా, ఆఫర్ బ్యాడ్జెస్ లేకుండా, ఎడిట్ చేయగల కాటలాగ్ కంటెంట్‌తో క్లీన్ మరియు రియలిస్టిక్ బిజినెస్ వెబ్‌సైట్ లేఅవుట్.</span>
+      </p>
+    </div>
+
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact-box">
+      <h3>
+        <span class="lang-en">Contact Amma Gifts & Generals</span>
+        <span class="lang-te">అమ్మ గిఫ్ట్స్ & జనరల్స్‌ను సంప్రదించండి</span>
+      </h3>
+      <p>
+        <span class="lang-en">For general store products, gifts, appliances, hotel booking, travel support, RTO work, transport help, and insurance assistance, contact us directly.</span>
+        <span class="lang-te">జనరల్ స్టోర్ ప్రొడక్ట్స్, గిఫ్ట్స్, అప్లయెన్సెస్, హోటల్ బుకింగ్, ట్రావెల్ సపోర్ట్, RTO వర్క్, ట్రాన్స్‌పోర్ట్ హెల్ప్ మరియు ఇన్సూరెన్స్ సహాయం కోసం మమ్మల్ని నేరుగా సంప్రదించండి.</span>
+      </p>
+
+      <div class="contact-actions">
+        <a class="btn btn-light" href="https://earth.app.goo.gl/?apn=com.google.earth&isi=293622097&ius=googleearth&link=https%3a%2f%2fearth.google.com%2fweb%2fsearch%2fChapara,%2bAndhra%2bPradesh%2f%4018.77163164,84.18598723,101.61668396a,0d,60y,341.91153599h,101.23172533t,0r%2fdata%3dCiwiJgokCYfFaLXSaTJAEYXFaLXSaTLAGXPLFWFqskhAIXPLFWFqskjAQgIIASIaChZzQmVWc3BkMnhDTTNYeGU0X1ZTZUZnEAIyKQonCiUKITFjTmdxRFJvajBVTTdzbGlwYUVpOU9BcTc1dFVsdVQzYSABOgMKATBCAggASggIkt3IxgYQAQ" target="_blank">
+          📍 <span class="lang-en">Open Location</span><span class="lang-te">లోకేషన్ ఓపెన్ చేయండి</span>
+        </a>
+        <a class="btn btn-wa" href="https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20details." target="_blank">
+          💬 <span class="lang-en">WhatsApp: +91-9441116219</span><span class="lang-te">వాట్సాప్: +91-9441116219</span>
+        </a>
+        <a class="btn btn-call" href="tel:+919441116219">
+          📞 <span class="lang-en">Call: +91-9441116219</span><span class="lang-te">కాల్: +91-9441116219</span>
+        </a>
+        <a class="btn btn-mail" href="mailto:dinesh.tankala@outlook.com">
+          ✉️ dinesh.tankala@outlook.com
+        </a>
+      </div>
+
+      <div class="address-card">
+        <strong><span class="lang-en">Address</span><span class="lang-te">అడ్రస్</span></strong>
+        <a href="https://earth.app.goo.gl/?apn=com.google.earth&isi=293622097&ius=googleearth&link=https%3a%2f%2fearth.google.com%2fweb%2fsearch%2fChapara,%2bAndhra%2bPradesh%2f%4018.77163164,84.18598723,101.61668396a,0d,60y,341.91153599h,101.23172533t,0r%2fdata%3dCiwiJgokCYfFaLXSaTJAEYXFaLXSaTLAGXPLFWFqskhAIXPLFWFqskjAQgIIASIaChZzQmVWc3BkMnhDTTNYeGU0X1ZTZUZnEAIyKQonCiUKITFjTmdxRFJvajBVTTdzbGlwYUVpOU9BcTc1dFVsdVQzYSABOgMKATBCAggASggIkt3IxgYQAQ" target="_blank">
+          <span class="lang-en">Chapara, Andhra Pradesh</span>
+          <span class="lang-te">చాపరా, ఆంధ్ర ప్రదేశ్</span>
+        </a>
+      </div>
+      <div class="contact-cards">
+        <div class="info">
+          <strong><span class="lang-en">Shop Name</span><span class="lang-te">షాప్ పేరు</span></strong>
+          <span><span class="lang-en">Amma Gifts & Generals</span><span class="lang-te">అమ్మ గిఫ్ట్స్ & జనరల్స్</span></span>
+        </div>
+        <div class="info">
+          <strong><span class="lang-en">Phone / WhatsApp</span><span class="lang-te">ఫోన్ / వాట్సాప్</span></strong>
+          <a href="https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals" target="_blank">+91-9441116219</a>
+        </div>
+        <div class="info">
+          <strong><span class="lang-en">Email</span><span class="lang-te">ఇమెయిల్</span></strong>
+          <a href="mailto:dinesh.tankala@outlook.com">dinesh.tankala@outlook.com</a>
+        </div>
+        <div class="info">
+          <strong><span class="lang-en">Services</span><span class="lang-te">సేవలు</span></strong>
+          <span>
+            <span class="lang-en">General Store, Gifts, Travel, Hotel Booking, RTO, Insurance, Appliances</span>
+            <span class="lang-te">జనరల్ స్టోర్, గిఫ్ట్స్, ట్రావెల్, హోటల్ బుకింగ్, RTO, ఇన్సూరెన్స్, అప్లయెన్సెస్</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <span class="lang-en">© 2026 Amma Gifts & Generals. Editable business website with catalog sections and admin update panel.</span>
+    <span class="lang-te">© 2026 అమ్మ గిఫ్ట్స్ & జనరల్స్. కాటలాగ్ సెక్షన్స్ మరియు అడ్మిన్ అప్‌డేట్ ప్యానెల్‌తో ఎడిట్ చేయగల బిజినెస్ వెబ్‌సైట్.</span>
+  </div>
+</footer>
+
+<div class="overlay" id="overlay" onclick="toggleAdmin(false)"></div>
+
+<button class="admin-fab" onclick="toggleAdmin(true)" title="Admin">⚙️</button>
+
+<aside class="admin-panel" id="adminPanel">
+  <div class="admin-head">
+    <h4>
+      <span class="lang-en">Admin Editable Catalog</span>
+      <span class="lang-te">అడ్మిన్ ఎడిటబుల్ కాటలాగ్</span>
+    </h4>
+    <button class="btn btn-light" onclick="toggleAdmin(false)">
+      <span class="lang-en">Close</span>
+      <span class="lang-te">మూసివేయి</span>
+    </button>
+  </div>
+  <div class="admin-body">
+    <div class="admin-card">
+      <h5>
+        <span class="lang-en">How it works</span>
+        <span class="lang-te">ఇది ఎలా పనిచేస్తుంది</span>
+      </h5>
+      <p class="muted-note">
+        <span class="lang-en">Edit the section titles and descriptions below, then click Save. Your changes are stored in this browser using localStorage.</span>
+        <span class="lang-te">క్రింద సెక్షన్ టైటిల్స్ మరియు డిస్క్రిప్షన్స్ ఎడిట్ చేసి Save క్లిక్ చేయండి. మార్పులు ఈ బ్రౌజర్‌లో localStorage ద్వారా సేవ్ అవుతాయి.</span>
+      </p>
+    </div>
+    <div id="adminForms"></div>
+    <div class="admin-actions">
+      <button class="btn btn-call" onclick="saveCatalog()">
+        <span class="lang-en">Save Changes</span>
+        <span class="lang-te">మార్పులు సేవ్ చేయండి</span>
+      </button>
+      <button class="btn btn-light" onclick="resetCatalog()">
+        <span class="lang-en">Reset Default</span>
+        <span class="lang-te">డిఫాల్ట్‌కు రీసెట్</span>
+      </button>
+    </div>
+  </div>
+</aside>
+
+<script>
+  const defaultCatalog = [
+    {
+      icon: "🛍️",
+      label_en: "General Store",
+      label_te: "జనరల్ స్టోర్",
+      title_en: "General Store Items",
+      title_te: "జనరల్ స్టోర్ ఐటమ్స్",
+      desc_en: "Daily use products, home items, kitchen products, bottles, decor pieces, home storage, kitchen setup items, and dressing table related products in one section.",
+      desc_te: "రోజువారీ ఉపయోగ వస్తువులు, హోమ్ ఐటమ్స్, కిచెన్ ప్రొడక్ట్స్, బాటిల్స్, డెకర్ పీసులు, హోమ్ స్టోరేజ్, కిచెన్ సెటప్ ఐటమ్స్ మరియు డ్రెస్సింగ్ టేబుల్‌కు సంబంధించిన ఉత్పత్తులు ఒకే సెక్షన్‌లో.",
+      wa: "https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20General%20Store%20Items.",
+      images: [
+        {src:"https://images.unsplash.com/photo-1607082349566-187342175e2f?auto=format&fit=crop&w=1200&q=80", cap_en:"Daily Store Items", cap_te:"రోజువారీ స్టోర్ ఐటమ్స్"},
+        {src:"https://images.unsplash.com/photo-1556909114-44e3e9699e68?auto=format&fit=crop&w=1200&q=80", cap_en:"Kitchen Setup", cap_te:"కిచెన్ సెటప్"},
+        {src:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1200&q=80", cap_en:"Dressing Table", cap_te:"డ్రెస్సింగ్ టేబుల్"},
+        {src:"https://images.unsplash.com/photo-1517705008128-361805f42e86?auto=format&fit=crop&w=1200&q=80", cap_en:"Bottles", cap_te:"బాటిల్స్"},
+        {src:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=1200&q=80", cap_en:"Home Items", cap_te:"హోమ్ ఐటమ్స్"},
+        {src:"https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=1200&q=80", cap_en:"Home Storage", cap_te:"హోమ్ స్టోరేజ్"}
+      ]
+    },
+    {
+      icon: "🚗",
+      label_en: "Services",
+      label_te: "సేవలు",
+      title_en: "Transport Assistance & RTO Works & Insurance Support",
+      title_te: "ట్రాన్స్‌పోర్ట్ సహాయం & RTO వర్క్స్ & ఇన్సూరెన్స్ సపోర్ట్",
+      desc_en: "Transport assistance, booking help, all-vehicle insurance coordination, and RTO-related support for customers.",
+      desc_te: "ట్రాన్స్‌పోర్ట్ సహాయం, బుకింగ్ హెల్ప్, అన్ని వాహనాల ఇన్సూరెన్స్ సమన్వయం మరియు RTO సంబంధిత సపోర్ట్ కస్టమర్ల కోసం.",
+      wa: "https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20Transport%20Assistance%2C%20RTO%20Works%20and%20Insurance%20Support.",
+      images: [
+        {src:"https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1200&q=80", cap_en:"Transport Help", cap_te:"ట్రాన్స్‌పోర్ట్ సహాయం"},
+        {src:"https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80", cap_en:"Vehicle Support", cap_te:"వాహన సపోర్ట్"},
+        {src:"https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1200&q=80", cap_en:"Insurance Support", cap_te:"ఇన్సూరెన్స్ సపోర్ట్"},
+        {src:"https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1200&q=80", cap_en:"Service Desk", cap_te:"సర్వీస్ డెస్క్"},
+        {src:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80", cap_en:"Coordination", cap_te:"సమన్వయం"},
+        {src:"https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80", cap_en:"RTO Works", cap_te:"RTO వర్క్స్"}
+      ]
+    },
+    {
+      icon: "✈️",
+      label_en: "Bookings",
+      label_te: "బుకింగ్స్",
+      title_en: "Hotel Booking, Travel Booking, Domestic Flights, International Flights",
+      title_te: "హోటల్ బుకింగ్, ట్రావెల్ బుకింగ్, డొమెస్టిక్ ఫ్లైట్స్, ఇంటర్నేషనల్ ఫ్లైట్స్",
+      desc_en: "Booking support for hotels, travel planning, domestic flights, and international flights in one smooth service section.",
+      desc_te: "హోటల్స్, ట్రావెల్ ప్లానింగ్, డొమెస్టిక్ ఫ్లైట్స్ మరియు ఇంటర్నేషనల్ ఫ్లైట్స్ కోసం ఒకే సర్వీస్ సెక్షన్‌లో బుకింగ్ సపోర్ట్.",
+      wa: "https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20travel%20and%20hotel%20booking%20details.",
+      images: [
+        {src:"https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1200&q=80", cap_en:"Hotel Booking", cap_te:"హోటల్ బుకింగ్"},
+        {src:"https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80", cap_en:"Domestic Flights", cap_te:"డొమెస్టిక్ ఫ్లైట్స్"},
+        {src:"https://images.unsplash.com/photo-1527631746610-bca00a040d60?auto=format&fit=crop&w=1200&q=80", cap_en:"International Flights", cap_te:"ఇంటర్నేషనల్ ఫ్లైట్స్"},
+        {src:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=80", cap_en:"Travel Booking", cap_te:"ట్రావెల్ బుకింగ్"},
+        {src:"https://images.unsplash.com/photo-1502920917128-1aa500764b0e?auto=format&fit=crop&w=1200&q=80", cap_en:"Trip Planning", cap_te:"ట్రిప్ ప్లానింగ్"},
+        {src:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=1200&q=80", cap_en:"Travel Support", cap_te:"ట్రావెల్ సపోర్ట్"}
+      ]
+    },
+    {
+      icon: "🎁",
+      label_en: "Gifts",
+      label_te: "గిఫ్ట్స్",
+      title_en: "Gifts & General Items",
+      title_te: "గిఫ్ట్స్ & జనరల్ ఐటమ్స్",
+      desc_en: "A premium gift and general items section with richer visuals and a smoother, more engaging browsing experience.",
+      desc_te: "రిచ్ విజువల్స్ మరియు స్మూత్ బ్రౌజింగ్ అనుభవంతో ప్రీమియం గిఫ్ట్ & జనరల్ ఐటమ్స్ సెక్షన్.",
+      wa: "https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20gift%20collection%20details.",
+      images: [
+        {src:"https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?auto=format&fit=crop&w=1200&q=80", cap_en:"Gift Basket", cap_te:"గిఫ్ట్ బాస్కెట్"},
+        {src:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=1200&q=80", cap_en:"Premium Gifts", cap_te:"ప్రీమియం గిఫ్ట్స్"},
+        {src:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1200&q=80", cap_en:"Gift Items", cap_te:"గిఫ్ట్ ఐటమ్స్"},
+        {src:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1200&q=80", cap_en:"General Items", cap_te:"జనరల్ ఐటమ్స్"},
+        {src:"https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=1200&q=80", cap_en:"Decor Gifts", cap_te:"డెకర్ గిఫ్ట్స్"},
+        {src:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=80", cap_en:"Gift Collection", cap_te:"గిఫ్ట్ కలెక్షన్"}
+      ]
+    },
+    {
+      icon: "🔌",
+      label_en: "Electronics",
+      label_te: "ఎలక్ట్రానిక్స్",
+      title_en: "Fans, Coolers, Grinders & Cookers",
+      title_te: "ఫ్యాన్స్, కూలర్స్, గ్రైండర్స్ & కుకర్స్",
+      desc_en: "Electronic and home appliance items including fans, coolers, mixer grinders, wet grinders, and cookers with a more realistic product display.",
+      desc_te: "ఫ్యాన్స్, కూలర్స్, మిక్సర్ గ్రైండర్స్, వెట్ గ్రైండర్స్ మరియు కుకర్స్ వంటి ఎలక్ట్రానిక్ మరియు హోమ్ అప్లయెన్స్ ఐటమ్స్‌ను మరింత రియలిస్టిక్ ప్రదర్శనలో చూపిస్తుంది.",
+      wa: "https://wa.me/919441116219?text=Hello%20Amma%20Gifts%20%26%20Generals%2C%20please%20share%20appliance%20details.",
+      images: [
+        {src:"https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=1200&q=80", cap_en:"Fans", cap_te:"ఫ్యాన్స్"},
+        {src:"https://images.unsplash.com/photo-1616627451838-57f798d6b654?auto=format&fit=crop&w=1200&q=80", cap_en:"Coolers", cap_te:"కూలర్స్"},
+        {src:"https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=1200&q=80", cap_en:"Grinders", cap_te:"గ్రైండర్స్"},
+        {src:"https://images.unsplash.com/photo-1574269909862-7e1d70bb8078?auto=format&fit=crop&w=1200&q=80", cap_en:"Cookers", cap_te:"కుకర్స్"},
+        {src:"https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=1200&q=80", cap_en:"Mixers", cap_te:"మిక్సర్స్"},
+        {src:"https://images.unsplash.com/photo-1565538810643-b5bdb714032a?auto=format&fit=crop&w=1200&q=80", cap_en:"Appliances", cap_te:"అప్లయెన్సెస్"}
+      ]
+    }
+  ];
+
+  function getCatalog(){
+    try{
+      const saved = localStorage.getItem('amma_catalog_data');
+      return saved ? JSON.parse(saved) : structuredClone(defaultCatalog);
+    }catch(e){
+      return structuredClone(defaultCatalog);
+    }
+  }
+
+  function setLanguage(lang){
+    document.documentElement.setAttribute('data-lang', lang);
+    const btnEn = document.getElementById('btnEn');
+    const btnTe = document.getElementById('btnTe');
+    if(btnEn && btnTe){
+      btnEn.classList.toggle('active', lang === 'en');
+      btnTe.classList.toggle('active', lang === 'te');
+    }
+    try{ localStorage.setItem('amma_lang', lang); }catch(e){}
+  }
+
+  function renderCatalog(){
+    const data = getCatalog();
+    const grid = document.getElementById('catalogGrid');
+    grid.innerHTML = data.map(section => `
+      <article class="catalog-card">
+        <div class="catalog-media">
+          <div class="slideshow" data-slideshow="${section.title_en.replace(/[^a-z0-9]+/gi,'-')}">
+            <div class="slide-track">
+              ${section.images.map((img, i) => `
+                <div class="slide-panel ${i === 0 ? 'active' : ''}">
+                  <img src="${img.src}" alt="${img.cap_en}">
+                  <div class="catalog-cap">
+                    <span class="lang-en">${img.cap_en}</span>
+                    <span class="lang-te">${img.cap_te}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <button class="slide-prev" type="button" aria-label="Previous">‹</button>
+            <button class="slide-next" type="button" aria-label="Next">›</button>
+            <div class="slide-dots">
+              ${section.images.map((_, i) => `<span class="${i === 0 ? 'active' : ''}"></span>`).join('')}
+            </div>
+          </div>
+        </div>
+        <div class="catalog-body">
+          <span class="catalog-label">
+            <span class="lang-en">${section.label_en}</span>
+            <span class="lang-te">${section.label_te}</span>
+          </span>
+          <div class="title-row">
+            <span class="icon-badge">${section.icon}</span>
+            <h4>
+              <span class="lang-en">${section.title_en}</span>
+              <span class="lang-te">${section.title_te}</span>
+            </h4>
+          </div>
+          <p>
+            <span class="lang-en">${section.desc_en}</span>
+            <span class="lang-te">${section.desc_te}</span>
+          </p>
+          <div class="catalog-actions">
+            <a class="btn btn-wa" href="${section.wa}" target="_blank">
+              <span class="lang-en">WhatsApp</span>
+              <span class="lang-te">వాట్సాప్</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    `).join('');
+    renderAdminForms();
+  }
+
+  function renderAdminForms(){
+    const data = getCatalog();
+    const forms = document.getElementById('adminForms');
+    forms.innerHTML = data.map((section, idx) => `
+      <div class="admin-card">
+        <h5>${section.title_en}</h5>
+        <label>English Title</label>
+        <input id="title_en_${idx}" value="${escapeHtml(section.title_en)}">
+        <label>Telugu Title</label>
+        <input id="title_te_${idx}" value="${escapeHtml(section.title_te)}">
+        <label>English Description</label>
+        <textarea id="desc_en_${idx}">${escapeHtml(section.desc_en)}</textarea>
+        <label>Telugu Description</label>
+        <textarea id="desc_te_${idx}">${escapeHtml(section.desc_te)}</textarea>
+      </div>
+    `).join('');
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll('&','&amp;')
+      .replaceAll('<','&lt;')
+      .replaceAll('>','&gt;')
+      .replaceAll('"','&quot;');
+  }
+
+  function saveCatalog(){
+    const data = getCatalog();
+    data.forEach((section, idx) => {
+      section.title_en = document.getElementById(`title_en_${idx}`).value.trim() || section.title_en;
+      section.title_te = document.getElementById(`title_te_${idx}`).value.trim() || section.title_te;
+      section.desc_en = document.getElementById(`desc_en_${idx}`).value.trim() || section.desc_en;
+      section.desc_te = document.getElementById(`desc_te_${idx}`).value.trim() || section.desc_te;
+    });
+    localStorage.setItem('amma_catalog_data', JSON.stringify(data));
+    renderCatalog();
+    setTimeout(initSlideshows, 0);
+    alert(document.documentElement.getAttribute('data-lang') === 'te'
+      ? 'మార్పులు సేవ్ అయ్యాయి.'
+      : 'Changes saved.');
+  }
+
+  function resetCatalog(){
+    localStorage.removeItem('amma_catalog_data');
+    renderCatalog();
+    setTimeout(initSlideshows, 0);
+    alert(document.documentElement.getAttribute('data-lang') === 'te'
+      ? 'డిఫాల్ట్ కాటలాగ్ రీసెట్ అయింది.'
+      : 'Default catalog restored.');
+  }
+
+  function toggleAdmin(open){
+    document.getElementById('adminPanel').classList.toggle('open', open);
+    document.getElementById('overlay').classList.toggle('show', open);
+  }
+
+
+  function initSlideshows(){
+    const slideshows = document.querySelectorAll('.slideshow');
+    slideshows.forEach((wrap, idx) => {
+      const panels = Array.from(wrap.querySelectorAll('.slide-panel'));
+      const dots = Array.from(wrap.querySelectorAll('.slide-dots span'));
+      const prev = wrap.querySelector('.slide-prev');
+      const nxt = wrap.querySelector('.slide-next');
+      let current = 0;
+      let timer;
+
+      function show(i){
+        current = (i + panels.length) % panels.length;
+        panels.forEach((p, n) => p.classList.toggle('active', n === current));
+        dots.forEach((d, n) => d.classList.toggle('active', n === current));
+      }
+
+      function start(){
+        stop();
+        timer = setInterval(() => show(current + 1), 3500);
+      }
+
+      function stop(){
+        if(timer) clearInterval(timer);
+      }
+
+      prev.addEventListener('click', () => { show(current - 1); start(); });
+      nxt.addEventListener('click', () => { show(current + 1); start(); });
+      wrap.addEventListener('mouseenter', stop);
+      wrap.addEventListener('mouseleave', start);
+      dots.forEach((dot, i) => dot.addEventListener('click', () => { show(i); start(); }));
+
+      show(0);
+      start();
+    });
+  }
+
+
+  (function init(){
+    let saved = 'en';
+    try{ saved = localStorage.getItem('amma_lang') || 'en'; }catch(e){}
+    setLanguage(saved);
+    renderCatalog();
+    setTimeout(initSlideshows, 0);
+  })();
+</script>
+
+</body>
+</html>
