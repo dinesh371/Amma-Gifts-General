@@ -1,4 +1,6 @@
+Here is your final, complete, ready-to-save **`index.html`** file for **Amma Gifts & General Stores**:
 
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -83,7 +85,7 @@ img{display:block;width:100%;object-fit:cover}
 .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .product-card{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:white;transition:.25s}
 .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.product-image{height:175px;background:#eee}
+.product-image{height:190px;background:#eee}
 .product-image img{height:100%;transition:.4s}
 .product-card:hover img{transform:scale(1.04)}
 .product-info{padding:16px}
@@ -92,6 +94,13 @@ img{display:block;width:100%;object-fit:cover}
 .product-info p{font-size:11px;color:var(--muted);min-height:36px}
 .product-link{display:inline-block;margin-top:12px;font-size:11px;font-weight:800;color:var(--green);border-bottom:1px solid var(--gold)}
 .no-results{display:none;padding:25px;text-align:center;color:var(--muted);grid-column:1/-1}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.gallery-card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 5px 18px rgba(0,0,0,.03)}
+.gallery-card img{height:230px;transition:.4s}
+.gallery-card:hover img{transform:scale(1.04)}
+.gallery-cap{padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gallery-cap span{font-size:12px;font-weight:700;color:var(--green)}
+.gallery-cap a{font-size:10px;font-weight:800;color:#9b783f;white-space:nowrap}
 .business-band{background:var(--green);color:white;padding:52px 0}
 .business-band-inner{display:flex;justify-content:space-between;align-items:center;gap:25px}
 .business-band h2{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,38px)}
@@ -138,7 +147,7 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
 @media(max-width:850px){
  .hero-grid{grid-template-columns:1fr 1fr;min-height:420px}
  .hero-photo{height:330px}
- .product-grid{grid-template-columns:repeat(2,1fr)}
+ .product-grid,.gallery-grid{grid-template-columns:repeat(2,1fr)}
  .service-grid{grid-template-columns:repeat(2,1fr)}
  .travel-layout{grid-template-columns:1fr 1fr}
  .travel-photo{height:350px}
@@ -165,12 +174,13 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
  .section{padding:55px 0}
  .section-head{display:block}
  .section-head p{margin-top:10px}
- .product-grid{gap:11px}
- .product-image{height:130px}
+ .product-grid,.gallery-grid{gap:11px}
+ .product-image{height:140px}
+ .gallery-card img{height:165px}
+ .gallery-cap{flex-direction:column;align-items:flex-start;padding:10px}
  .product-info{padding:12px}
  .product-info h3{font-size:16px}
  .product-info p{font-size:10px}
- .product-info .btn{font-size:10px;padding:9px 11px}
  .business-band-inner{display:block}
  .business-band .btn{margin-top:20px}
  .service-grid{grid-template-columns:1fr 1fr;gap:10px}
@@ -222,6 +232,7 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
     <div class="nav-links">
       <a href="#home">Home</a>
       <a href="#products">Collections</a>
+      <a href="#gallery">In-Store Picks</a>
       <a href="#services">Services</a>
       <a href="#travel">Travel</a>
       <a href="#wholesale">Wholesale</a>
@@ -249,7 +260,7 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
       </div>
     </div>
     <div class="hero-photo">
-      <img src="https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1000&q=85" alt="Gift and lifestyle products">
+      <img src="https://i.etsystatic.com/50016095/r/il/f92093/8656058181/il_570xN.8656058181_hmqy.jpg" alt="Decorative Lord Ganesha wall frame">
       <div class="photo-tag">Thoughtful choices. Everyday value.</div>
     </div>
   </div>
@@ -275,7 +286,7 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
   </div>
 
   <div class="searchbar">
-   <input type="search" id="productSearch" placeholder="Search collections... e.g. gifts, cooker, furniture">
+   <input type="search" id="productSearch" placeholder="Search collections... e.g. gifts, cooker, furniture, clock, frame">
   </div>
   <div class="filters">
    <button class="filter active" data-filter="all">All Collections</button>
@@ -288,12 +299,12 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
 
   <div class="product-grid" id="productGrid">
    <article class="product-card" data-category="gifts">
-    <div class="product-image"><img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=700&q=80" alt="Gift boxes"></div>
+    <div class="product-image"><img src="https://i.etsystatic.com/45462039/r/il/385d91/5208888435/il_570xN.5208888435_r3gp.jpg" alt="Radha Krishna gift frame"></div>
     <div class="product-info"><small>Celebrate beautifully</small><h3>Gifts & Return Gifts</h3><p>Birthday gifts, return gifts, special occasion collections.</p><a class="product-link" href="https://wa.me/919441116219?text=I%20am%20interested%20in%20gifts%20and%20return%20gifts.">Enquire on WhatsApp ↗</a></div>
    </article>
 
    <article class="product-card" data-category="kitchen">
-    <div class="product-image"><img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&w=700&q=80" alt="Kitchen products"></div>
+    <div class="product-image"><img src="https://i.etsystatic.com/24921594/r/il/a6617b/3092956102/il_570xN.3092956102_604t.jpg" alt="Cup and tray gift set"></div>
     <div class="product-info"><small>Kitchen essentials</small><h3>Utensils & Tableware</h3><p>Steel plates, bowls, spoons, dinner sets, tea sets and serving items.</p><a class="product-link" href="https://wa.me/919441116219?text=I%20am%20interested%20in%20utensils%20and%20tableware.">Enquire on WhatsApp ↗</a></div>
    </article>
 
@@ -303,7 +314,7 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
    </article>
 
    <article class="product-card" data-category="home">
-    <div class="product-image"><img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=700&q=80" alt="Home decor"></div>
+    <div class="product-image"><img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=700&q=80" alt="Wall clock"></div>
     <div class="product-info"><small>Make it your home</small><h3>Home Décor & Frames</h3><p>Photo frames, wall clocks, décor and decorative accessories.</p><a class="product-link" href="https://wa.me/919441116219?text=I%20am%20interested%20in%20home%20decor%20and%20frames.">Enquire on WhatsApp ↗</a></div>
    </article>
 
@@ -318,8 +329,8 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
    </article>
 
    <article class="product-card" data-category="pooja">
-    <div class="product-image"><img src="https://images.unsplash.com/photo-1604608672516-3e4f5f5e4e8a?auto=format&fit=crop&w=700&q=80" alt="Pooja items"></div>
-    <div class="product-info"><small>Tradition & devotion</small><h3>Pooja Collections</h3><p>Electric pooja items and devotional accessories.</p><a class="product-link" href="https://wa.me/919441116219?text=I%20am%20interested%20in%20pooja%20items.">Enquire on WhatsApp ↗</a></div>
+    <div class="product-image"><img src="https://www.artgatha.com/cdn/shop/files/lord-venkateshwara-3d-wall-art-detail..jpg?v=1790230513&width=1920" alt="Lord Venkateswara devotional wall relief"></div>
+    <div class="product-info"><small>Tradition & devotion</small><h3>Pooja Collections</h3><p>Devotional frames, wall reliefs, electric pooja items and accessories.</p><a class="product-link" href="https://wa.me/919441116219?text=I%20am%20interested%20in%20pooja%20items.">Enquire on WhatsApp ↗</a></div>
    </article>
 
    <article class="product-card" data-category="home">
@@ -327,6 +338,52 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
     <div class="product-info"><small>Useful essentials</small><h3>Household & Plasticware</h3><p>Buckets, mugs, containers, bottles and everyday utility items.</p><a class="product-link" href="https://wa.me/919441116219?text=I%20am%20interested%20in%20household%20products.">Enquire on WhatsApp ↗</a></div>
    </article>
    <div class="no-results" id="noResults">No matching collection found. Please try another search.</div>
+  </div>
+ </div>
+</section>
+
+<section class="section section-soft" id="gallery">
+ <div class="container">
+  <div class="section-head">
+   <div>
+    <div class="eyebrow">Fresh arrivals</div>
+    <h2>Featured décor & gift picks</h2>
+   </div>
+   <p>A closer look at our devotional wall frames, antique-finish reliefs, wall clocks and giftable tea sets.</p>
+  </div>
+  <div class="gallery-grid">
+   <div class="gallery-card">
+    <img src="https://i.etsystatic.com/50016095/r/il/f92093/8656058181/il_570xN.8656058181_hmqy.jpg" alt="Lord Ganesha gold and blue frame">
+    <div class="gallery-cap"><span>Ganesha Peacock Frame</span><a href="https://wa.me/919441116219?text=Price%20for%20Ganesha%20Frame%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://i.etsystatic.com/45462039/r/il/385d91/5208888435/il_570xN.5208888435_r3gp.jpg" alt="Radha Krishna wall frame">
+    <div class="gallery-cap"><span>Radha Krishna Frame</span><a href="https://wa.me/919441116219?text=Price%20for%20Radha%20Krishna%20Frame%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://www.artociti.com/cdn/shop/files/sri-venkateshwara-and-goddess-padmavati-srinivasa-kalyanam-traditional-indian-canvas-painting.webp?v=1792133536&width=720" alt="Srinivasa Kalyanam devotional frame">
+    <div class="gallery-cap"><span>Srinivasa Kalyanam Frame</span><a href="https://wa.me/919441116219?text=Price%20for%20Srinivasa%20Kalyanam%20Frame%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://www.artgatha.com/cdn/shop/files/lord-venkateshwara-3d-wall-art-detail..jpg?v=1790230513&width=1920" alt="Balaji antique gold wall relief">
+    <div class="gallery-cap"><span>Balaji Antique Relief</span><a href="https://wa.me/919441116219?text=Price%20for%20Balaji%20Antique%20Relief%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://www.artociti.com/cdn/shop/files/artgathapredrawn45ratiomockup_c46ea5be-5a6e-40fc-a799-4b29fd78a72e.webp?v=1787294939&width=720" alt="Balaji black and gold wall relief">
+    <div class="gallery-cap"><span>Balaji Black & Gold Relief</span><a href="https://wa.me/919441116219?text=Price%20for%20Balaji%20Black%20and%20Gold%20Relief%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://www.craftsnchisel.com/cdn/shop/files/F86D8C8A-4A24-456F-9615-4FA154A58A84_800x.jpg?v=1729185265" alt="Round Radha Krishna wall hanging plates">
+    <div class="gallery-cap"><span>Round Krishna Wall Art</span><a href="https://wa.me/919441116219?text=Price%20for%20Round%20Krishna%20Wall%20Art%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://images.unsplash.com/photo-1563861826100-9cb868fdbe1c?auto=format&fit=crop&w=700&q=80" alt="Wood-finish wall clock">
+    <div class="gallery-cap"><span>Wood-Finish Wall Clock</span><a href="https://wa.me/919441116219?text=Price%20for%20Wall%20Clock%3F">Ask Price ↗</a></div>
+   </div>
+   <div class="gallery-card">
+    <img src="https://i.etsystatic.com/24921594/r/il/a6617b/3092956102/il_570xN.3092956102_604t.jpg" alt="Tea pot and 6-cup wooden tray gift set">
+    <div class="gallery-cap"><span>Cup & Tray Gift Set</span><a href="https://wa.me/919441116219?text=Price%20for%20Cup%20and%20Tray%20Gift%20Set%3F">Ask Price ↗</a></div>
+   </div>
   </div>
  </div>
 </section>
@@ -436,7 +493,7 @@ footer p{font-size:11px;color:#aebbb2;margin-top:8px}
    <p>© <span id="year"></span> Amma Gifts & General Stores. All rights reserved.</p>
   </div>
   <div class="footer-links">
-   <a href="#products">Collections</a><a href="#services">Services</a><a href="#travel">Travel</a><a href="#contact">Contact</a>
+   <a href="#products">Collections</a><a href="#gallery">In-Store Picks</a><a href="#services">Services</a><a href="#travel">Travel</a><a href="#contact">Contact</a>
    <a href="https://wa.me/919441116219">WhatsApp</a>
   </div>
  </div>
@@ -485,3 +542,5 @@ search.addEventListener('input',updateProducts);
 </script>
 </body>
 </html>
+
+```
